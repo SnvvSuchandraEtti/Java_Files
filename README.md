@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Java Practice Field Guide — 34 Interactive Coursework Programs" width="100%" />
+</p>
+
 # Java Practice Field Guide (`Java_Files`)
 
 **Type:** Learning Series & Coursework Explorer · Java + HTML/CSS/JS
