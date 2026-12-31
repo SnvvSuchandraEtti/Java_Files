@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Practice Field Guide — Coursework Explorer</title>
+  <meta name="description" content="Interactive offline explorer for 34 Java practice programs spanning core syntax, OOP, strings, Swing GUIs, chess pieces, and JDBC." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+        <div>
+          <div class="brand-name">Java Practice Field Guide</div>
+          <div class="brand-meta" id="headerStats">Loading catalog...</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="progress-pill" id="reviewedPill">0 reviewed</span>
+        <button type="button" class="btn-outline" id="themeBtn" aria-label="Toggle dark or light theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar" aria-label="Program navigator">
+      <label class="sr-only" for="searchBox">Search Java files</label>
+      <input type="search" id="searchBox" class="search-input" placeholder="Search class, topic, or code..." />
+      <div class="filter-row" id="categoryChips" role="group" aria-label="Filter by topic"></div>
+      <div class="toggle-row">
+        <label class="check-label">
+          <input type="checkbox" id="onlyMainChk" />
+          <span>Runnable <code>main()</code> only</span>
+        </label>
+      </div>
+      <ul class="program-list" id="programList" aria-label="Java programs"></ul>
+    </aside>
+
+    <section class="viewer" id="viewer" aria-live="polite">
+      <div class="viewer-header">
+        <div>
+          <div class="badges" id="detailBadges"></div>
+          <h1 id="detailTitle">Select a program</h1>
+          <p class="summary" id="detailSummary"></p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn-outline" id="markDoneBtn">Mark reviewed</button>
+          <button type="button" class="btn-primary" id="copyCodeBtn">Copy source</button>
+        </div>
+      </div>
+
+      <div class="cmd-strip" id="compileStrip">
+        <span class="cmd-label">Compile &amp; Run</span>
+        <code id="compileCmd"></code>
+        <button type="button" class="btn-inline" id="copyCmdBtn">Copy cmd</button>
+      </div>
+
+      <div class="notice hidden" id="assetNotice"></div>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span id="detailPath"></span>
+          <span id="detailLines"></span>
+        </div>
+        <pre><code id="codeDisplay"></code></pre>
+      </div>
+
+      <section class="asset-gallery" id="assetGallery">
+        <h2>Included GUI &amp; Chess Piece Assets</h2>
+        <p class="gallery-sub">These PNG sprites live under <code>java/java gui/</code> for the Swing demos (<code>ChessGameDemo.java</code> and icon examples).</p>
+        <div class="piece-grid" id="pieceGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Java_Files</strong> — Coursework notebook by Suchandra Etti. Programs are standalone exercises, not a single monolithic app.</span>
+      <span id="copyToast" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="./programs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
